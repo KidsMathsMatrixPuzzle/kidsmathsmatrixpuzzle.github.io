@@ -14,7 +14,7 @@
 </main>
 <script>
 (()=>{
- const target='mathmatrix-live-v230-about-offline';
+ const target='mathmatrix-live-v231-welcome-offline';
  const progress=document.getElementById('progress'),retry=document.getElementById('retry');
  const timed=(promise,ms=15000)=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('The connection took too long. Please try again.')),ms);Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value);},error=>{clearTimeout(timer);reject(error);});});
  async function prepared(){

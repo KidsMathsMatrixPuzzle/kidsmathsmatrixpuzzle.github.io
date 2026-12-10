@@ -73,7 +73,7 @@ window.onerror = function(msg, src, line, col, err){
 <link rel="apple-touch-icon" href="icon-192.png">
 <!-- without this the browser asks for /favicon.ico, 404s, and the tab sits blank -->
 <link rel="icon" href="icon-192.png" type="image/png">
-<title>🐒🎲 MathMatrix Pro++ — V.230 Offline Play Instructions</title>
+<title>🐒🎲 MathMatrix Pro++ — V.231 Welcome Offline Instructions</title>
 
 <!-- Raja: the copy icon in Android's share sheet copies something that will
      not open in a fresh browser, while every other channel works.
@@ -3369,21 +3369,25 @@ body.gateMode #logicBox{ box-shadow:none !important; border-radius:0 !important;
    that is what this is. Plain rgb/rgba throughout: no color-mix, so it
    renders the same on an older iPhone as on a new one. */
 .splash{ position:absolute; inset:0; z-index:200; display:grid; place-items:center;
-  cursor:pointer; overflow:hidden;
+  cursor:pointer; overflow-x:hidden; overflow-y:auto; align-items:safe center;
   background:
     radial-gradient(58% 42% at 18% 16%, #FF5FA8 0%, rgba(255,95,168,0) 70%),
     radial-gradient(64% 46% at 84% 24%, #35D9F0 0%, rgba(53,217,240,0) 72%),
     radial-gradient(70% 50% at 26% 88%, #48E0F2 0%, rgba(72,224,242,0) 70%),
     radial-gradient(66% 48% at 88% 84%, #FF3D86 0%, rgba(255,61,134,0) 72%),
     linear-gradient(160deg, #C13FB0 0%, #7E4BD4 100%); }
-.splash::after{ content:''; position:absolute; inset:-30% -40%; pointer-events:none;
+.splash::after{ content:''; position:absolute; inset:0; pointer-events:none;
   background:repeating-linear-gradient(19deg,
     rgba(255,255,255,0) 0px, rgba(255,255,255,.06) 46px,
     rgba(255,255,255,0) 104px, rgba(255,255,255,0) 178px);
-  animation:rayDrift 26s ease-in-out infinite; }
+  animation:splashRayDrift 26s ease-in-out infinite; }
+@keyframes splashRayDrift{
+  0%,100%{ background-position:0 0; opacity:.85; }
+  50%{ background-position:26px -18px; opacity:1; }
+}
 .splash.out{ animation:splashOut .42s ease forwards; pointer-events:none; }
 @keyframes splashOut{ to{ opacity:0; transform:scale(1.05); } }
-.splashInner{ position:relative; z-index:1; text-align:center; padding:0 26px; }
+.splashInner{ position:relative; z-index:1; text-align:center; padding:12px 26px; max-width:100%; }
 /* Raja: recommend Chrome on Android / Safari on iPhone, right above the
    monkey-dice roll -- only rendered when detectBrowserTip() below finds the
    visitor is NOT already on the recommended browser, so nobody sees a tip
@@ -3544,6 +3548,16 @@ body.gateMode #logicBox{ box-shadow:none !important; border-radius:0 !important;
   min-height:46px; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.38);
   animation:splashUp .4s .34s both; }
 .splashAbout:active{ transform:translateY(2px); background:rgba(0,0,0,.44); }
+.splashActions{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap:6px 8px; margin-top:12px; }
+.splashActions > button{ margin-top:0; }
+.splashOfflineNote{ max-width:40rem; margin:10px auto 0; padding:8px 12px;
+  background:#28213d; color:#ffe18a; border:1px solid #ffe18a; border-radius:12px;
+  font-size:clamp(14px,2.4vw,16px); line-height:1.35; font-weight:800; cursor:text; }
+@media (max-height:720px) and (orientation:portrait){
+  .splashStage, .splashStage.big{ height:clamp(105px,19dvh,140px); transform:scale(.68); margin:0 auto; }
+  .splashActions > button{ padding-inline:16px; }
+}
 .splashHint{ font-size:10.5px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase;
   color:rgba(255,255,255,.42); margin-top:26px; animation:splashBlink 1.6s .55s infinite; }
 @keyframes splashUp{ from{ opacity:0; transform:translateY(12px) } to{ opacity:1; transform:none } }
@@ -4218,15 +4232,16 @@ html.lsLayout .sanaName{ display:none !important; }
 html.lsLayout .sanaBub{ padding:3px 10px !important; font-size:12.5px !important; line-height:1.25 !important; }
 
 /* welcome screen: monkey on the left, words and buttons on the right */
-html.lsLayout .splash{ overflow-y:auto; place-items:center; }
 html.lsLayout .splashInner{ display:grid !important; grid-template-columns:auto minmax(0,1fr); column-gap:clamp(18px,4vw,44px);
   align-items:center; max-width:min(860px,100%); padding:8px calc(18px + var(--safeLeft)) 8px calc(18px + var(--safeRight)) !important; }
-html.lsLayout .splashStage{ grid-column:1; grid-row:1 / span 8; transform:scale(.62); transform-origin:center; margin:-48px -44px !important; }
+html.lsLayout .splashStage{ grid-column:1; grid-row:1 / span 6; transform:scale(.62); transform-origin:center; margin:-48px -44px !important; }
 html.lsLayout .splashStage.big{ transform:scale(.78); margin:-34px -30px !important; }
 html.lsLayout .splashInner > :not(.splashStage){ grid-column:2; }
 html.lsLayout .splashName{ margin-top:0 !important; font-size:26px !important; }
-html.lsLayout .splashPlay{ margin-top:10px !important; }
-html.lsLayout .splashAbout{ margin-top:8px !important; }
+html.lsShort .splashCaution{ margin-top:6px; padding:5px 9px; line-height:1.35; }
+html.lsShort .splashActions{ margin-top:8px; }
+html.lsShort .splashActions > button{ padding:8px 14px; min-height:42px; }
+html.lsShort .splashOfflineNote{ margin-top:6px; }
 
 /* play screen: board left, target + keypad + buttons right */
 html.lsLayout .screen.on[data-screen="scPlay"]{ display:grid !important; grid-template-columns:minmax(0,1fr) minmax(240px,42%);
@@ -5228,7 +5243,6 @@ html.lsShort .screen.on{ padding-top:3px !important; }
   Mail To : <a href="mailto:grajapm@gmail.com?subject=MathMatrix%20Feedback%20%26%20Suggestion" style="color:#8ab4f8; text-decoration:underline;">✉️ Feedback &amp; Suggestion</a><br>
   <span style="opacity:.7; font-size:12px;">App <span id="verLabel">…</span></span><br>
 </div>
-<p class="offlineCacheNote" id="about-offline-instructions">Install And Update When Internet is Strong Wait For A Minutes And For Off Line Play When No or Weak Internet In Wi-Fi or Mobile Data  Switch Off Wi-Fi and Mobile Data And Turn On AeroPlane Mode</p>
 
 </section>
 
@@ -14623,7 +14637,6 @@ function closeCheat(){ document.getElementById('cheatModal').style.display='none
     park('about', '.titleCard');
     park('about', '.journeyNote');
     park('about', '.credit');
-    park('about', '#about-offline-instructions');
     park('offline', '#offlineBox');
     park('logic', '#logicBox');
     // the sound/music pair wrapped to two lines on a 320px phone and ate 84px of
@@ -15529,10 +15542,11 @@ function closeCheat(){ document.getElementById('cheatModal').style.display='none
         /* Raja: "keep this in opening UI" -- the full 3-point version, not
            a shortened one, and not a gate to tap past either. About
            (#cautionNote) carries the short line instead now. */
-        '<div class="splashCaution"><b>🛡️ Before you play — health first</b><br>' +
+        '<div class="splashCaution"><b>🛡️ Before you play — health first</b>' +
           '1. Keep the screen <b>brightness low</b> — Night Mode / Blue Light filter too, after dark.<br>' +
           '2. <b>Don\'t play for long stretches</b> — take breaks often.<br>' +
           '3. <b>Play with a parent or guardian nearby.</b></div>' +
+        '<div class="splashActions">' +
         '<button class="splashPlay" type="button" id="splashPlay">▶ Tap to play</button>' +
         /* Raja: "should get attention... the first time" -- the native
            Chrome mini-banner that sometimes appears above this whole page
@@ -15550,7 +15564,8 @@ function closeCheat(){ document.getElementById('cheatModal').style.display='none
            AI-Assistances — and naming that on the front door reads as a byline.
            The credits are inside, where they belong. */
         '<button class="splashAbout" type="button" id="splashAbout">' +
-          '📜 About this project</button>' +
+          '📜 About this project</button></div>' +
+        '<p class="splashOfflineNote" id="splashOfflineNote">Install And Update When Internet is Strong Wait For A Minutes And For Off Line Play When No or Weak Internet In Wi-Fi or Mobile Data  Switch Off Wi-Fi and Mobile Data And Turn On AeroPlane Mode</p>' +
       '</div>';
     shell.appendChild(s);
     if (typeof window.__pwaRegisterInstallBtn === 'function'){
@@ -15589,8 +15604,9 @@ function closeCheat(){ document.getElementById('cheatModal').style.display='none
       s.classList.add('out');
       setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 440);
     }
-    s.addEventListener('click', function(){ dismiss(true); });
-    s.addEventListener('touchstart', function(e){ e.preventDefault(); dismiss(true); }, { passive:false });
+    s.addEventListener('click', function(e){
+      if (!e.target.closest('.splashOfflineNote')) dismiss(true);
+    });
 
     /* Raja: "open page install app is shows ok but when try to install by
        press the tab not doing installation process, instead going puzzle
@@ -15888,9 +15904,9 @@ if (navigator.storage && navigator.storage.persist) {
 (function(){
   // Build baked into this HTML — always reflects the exact version being run,
   // independent of cache timing. Keep in sync with the SW CACHE_VERSION on deploy.
-  var BUILD_VER = 'V.230 Offline Play Instructions';
+  var BUILD_VER = 'V.231 Welcome Offline Instructions';
   /* Legacy update beacon: older installed versions scan for this literal.
-   window.BETA_VER = 'v230'
+   window.BETA_VER = 'v231'
    Runtime code below derives the same token from BUILD_VER. */
   /* DERIVED, not a second literal. This was its own hardcoded string and it sat
      at beta-147 through two releases, so the footer and the BETA flag told

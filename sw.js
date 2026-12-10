@@ -1,6 +1,6 @@
-// MathMatrix Pro++ Live Service Worker — V230 About offline instructions.
+// MathMatrix Pro++ Live Service Worker — V231 Welcome screen offline instructions.
 // Main keeps its own cache prefix and preserves the separate Beta cache.
-const CACHE_VERSION = 'mathmatrix-live-v230-about-offline';
+const CACHE_VERSION = 'mathmatrix-live-v231-welcome-offline';
 
 const ASSETS = [
   './index.html',
