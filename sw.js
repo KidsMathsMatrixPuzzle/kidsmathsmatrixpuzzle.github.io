@@ -1,6 +1,6 @@
-// MathMatrix Pro++ Live Service Worker — V229 sound and music status.
+// MathMatrix Pro++ Live Service Worker — V230 About offline instructions.
 // Main keeps its own cache prefix and preserves the separate Beta cache.
-const CACHE_VERSION = 'mathmatrix-live-v229-audio-status';
+const CACHE_VERSION = 'mathmatrix-live-v230-about-offline';
 
 const ASSETS = [
   './index.html',

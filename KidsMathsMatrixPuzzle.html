@@ -73,7 +73,7 @@ window.onerror = function(msg, src, line, col, err){
 <link rel="apple-touch-icon" href="icon-192.png">
 <!-- without this the browser asks for /favicon.ico, 404s, and the tab sits blank -->
 <link rel="icon" href="icon-192.png" type="image/png">
-<title>🐒🎲 MathMatrix Pro++ — V.229 Sound & Music Status</title>
+<title>🐒🎲 MathMatrix Pro++ — V.230 Offline Play Instructions</title>
 
 <!-- Raja: the copy icon in Android's share sheet copies something that will
      not open in a fresh browser, while every other channel works.
@@ -5228,6 +5228,7 @@ html.lsShort .screen.on{ padding-top:3px !important; }
   Mail To : <a href="mailto:grajapm@gmail.com?subject=MathMatrix%20Feedback%20%26%20Suggestion" style="color:#8ab4f8; text-decoration:underline;">✉️ Feedback &amp; Suggestion</a><br>
   <span style="opacity:.7; font-size:12px;">App <span id="verLabel">…</span></span><br>
 </div>
+<p class="offlineCacheNote" id="about-offline-instructions">Install And Update When Internet is Strong Wait For A Minutes And For Off Line Play When No or Weak Internet In Wi-Fi or Mobile Data  Switch Off Wi-Fi and Mobile Data And Turn On AeroPlane Mode</p>
 
 </section>
 
@@ -14622,6 +14623,7 @@ function closeCheat(){ document.getElementById('cheatModal').style.display='none
     park('about', '.titleCard');
     park('about', '.journeyNote');
     park('about', '.credit');
+    park('about', '#about-offline-instructions');
     park('offline', '#offlineBox');
     park('logic', '#logicBox');
     // the sound/music pair wrapped to two lines on a 320px phone and ate 84px of
@@ -15886,9 +15888,9 @@ if (navigator.storage && navigator.storage.persist) {
 (function(){
   // Build baked into this HTML — always reflects the exact version being run,
   // independent of cache timing. Keep in sync with the SW CACHE_VERSION on deploy.
-  var BUILD_VER = 'V.229 Sound & Music Status';
+  var BUILD_VER = 'V.230 Offline Play Instructions';
   /* Legacy update beacon: older installed versions scan for this literal.
-   window.BETA_VER = 'v229'
+   window.BETA_VER = 'v230'
    Runtime code below derives the same token from BUILD_VER. */
   /* DERIVED, not a second literal. This was its own hardcoded string and it sat
      at beta-147 through two releases, so the footer and the BETA flag told
